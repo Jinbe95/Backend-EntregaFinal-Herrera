@@ -1,0 +1,36 @@
+<h1>Gamecon - Tu tienda online</h1>
+
+<ul>
+  {{#each productos}}
+    <li>
+      <h3>{{this.title}}</h3>
+      <p>Precio: ${{this.price}}</p>
+      <p>Categoría: {{this.category}}</p>
+      <p>Stock: {{this.stock}}</p>
+
+      <!-- link ver detalles -->
+
+      <a href="/products/{{this._id}}">Ver detalles</a>
+      
+      <!-- boton siempre visible -->
+      
+      <form action="/api/carts/{{../cartId}}/products/{{this._id}}" method="POST">
+        <button type="submit">Agregar al carrito</button>
+      </form>
+    </li>
+  {{/each}}
+</ul>
+
+<div class="pagination">
+  {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}">Anterior</a>
+  {{/if}}
+
+  Página {{page}} de {{totalPages}}
+
+  {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}">Siguiente</a>
+  {{/if}}
+</div>
+
+<a href="/carts/{{cartId}}">Ver carrito</a>

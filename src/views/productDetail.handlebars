@@ -1,0 +1,12 @@
+<h1>{{producto.title}}</h1>
+<p>Precio: ${{producto.price}}</p>
+<p>Categoría: {{producto.category}}</p>
+<p>Stock: {{producto.stock}}</p>
+<p>Descripción: {{producto.description}}</p>
+
+<!-- agregar al carrito-->
+<form action="/api/carts/{{cartId}}/products/{{producto._id}}" method="POST">
+  <button type="submit">Agregar al carrito</button>
+</form>
+
+<a href="/products">Volver a productos</a>
